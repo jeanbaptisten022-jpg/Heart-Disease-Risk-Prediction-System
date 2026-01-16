@@ -1,0 +1,6 @@
+venv/
+Lib/
+Scripts/
+*.dll
+*.pyd
+__pycache__/

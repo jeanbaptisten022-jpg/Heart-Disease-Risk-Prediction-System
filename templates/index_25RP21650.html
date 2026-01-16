@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HEART DISEASE RISK PREDICTION</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="heart-icon.png" type="image/png">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            font-family: Arial;
+            background: #07821c;
+        }
+        
+        body { 
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        
+        h1 { 
+            text-align: center; 
+            color: #333333; 
+            margin-top: 10px;
+            margin-bottom: 30px;
+        }
+        
+        h1 i {
+            color: #e74c3c;
+            margin-right: 15px;
+        }
+        
+        form { 
+            width: 95%;
+            max-width: 700px; 
+            margin: 20px auto; 
+            padding: 25px; 
+            background: rgb(4, 129, 164); 
+            border-radius: 10px; 
+            box-shadow: 0 0 15px rgba(0,0,0,0.2); 
+            box-sizing: border-box;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: bold; 
+            color: #fff;
+        }
+        
+        label i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+            color: #ffdd59;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #007BFF;
+            z-index: 1;
+        }
+        
+        .input-with-icon input,
+        .input-with-icon select {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #84094a;
+            box-sizing: border-box;
+            font-size: 16px;
+            background-color: white;
+        }
+        
+        button { 
+            margin-top: 25px; 
+            padding: 15px 20px; 
+            width: 100%;
+            border: none; 
+            background: #007BFF; 
+            color: white; 
+            font-size: 18px; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            transition: background 0.3s;
+        }
+        
+        button:hover { 
+            background: #1e69a7; 
+        }
+        
+        button i {
+            margin-right: 10px;
+        }
+        
+        #result { 
+            width: 95%;
+            max-width: 700px; 
+            margin: 30px auto; 
+            padding: 25px; 
+            background: rgb(255, 255, 255); 
+            border-radius: 10px; 
+            box-shadow: 0 0 15px rgba(36, 64, 206, 0.3); 
+            box-sizing: border-box;
+        }
+        
+        ul { 
+            list-style: none; 
+            padding-left: 0; 
+        }
+        
+        li { 
+            padding: 8px 0; 
+            border-bottom: 1px solid #eee;
+        }
+        
+        .result-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #e74c3c;
+            margin-bottom: 15px;
+        }
+        
+        @media screen and (max-width: 768px) { 
+            body {
+                padding: 10px;
+                margin: 0;
+            }
+            
+            form, #result { 
+                width: 95%; 
+                margin: 10px auto;
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+                margin-top: 5px;
+            }
+            
+            .input-with-icon input,
+            .input-with-icon select {
+                font-size: 16px;
+                padding: 12px 12px 12px 40px;
+            }
+            
+            button {
+                padding: 16px;
+                font-size: 18px;
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            h1 {
+                font-size: 20px;
+            }
+            
+            form, #result {
+                width: 98%;
+                padding: 15px;
+            }
+            
+            label {
+                font-size: 14px;
+            }
+            
+            .input-with-icon i {
+                left: 10px;
+                font-size: 14px;
+            }
+        }
+        
+        /* Style for select dropdown arrow */
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23007BFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h1><i class="fas fa-heartbeat"></i> HEART DISEASE RISK PREDICTION</h1>
+
+    <form id="prediction-form">
+        <div class="form-group">
+            <label for="age"><i class="fas fa-birthday-cake"></i> Age</label>
+            <div class="input-with-icon">
+                <i class="fas fa-user"></i>
+                <input type="number" id="age" name="age" required placeholder="Enter your age (e.g., 45)">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="sex"><i class="fas fa-venus-mars"></i> Sex</label>
+            <div class="input-with-icon">
+                <i class="fas fa-user-tag"></i>
+                <select id="sex" name="sex" required>
+                    <option value="" disabled selected>Select your gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="cp"><i class="fas fa-heart-crack"></i> Chest Pain Type</label>
+            <div class="input-with-icon">
+                <i class="fas fa-heart-pulse"></i>
+                <select id="cp" name="cp" required>
+                    <option value="" disabled selected>Select chest pain type</option>
+                    <option value="Typical Angina">Typical Angina</option>
+                    <option value="Atypical Angina">Atypical Angina</option>
+                    <option value="Non-Anginal Pain">Non-Anginal Pain</option>
+                    <option value="Asymptomatic">Asymptomatic</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="trestbps"><i class="fas fa-heart-pulse"></i> Resting Blood Pressure</label>
+            <div class="input-with-icon">
+                <i class="fas fa-tachometer-alt"></i>
+                <input type="number" id="trestbps" name="trestbps" required placeholder="e.g., 120 (mm Hg)">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="chol"><i class="fas fa-vial"></i> Cholesterol</label>
+            <div class="input-with-icon">
+                <i class="fas fa-flask"></i>
+                <input type="number" id="chol" name="chol" required placeholder="e.g., 200 (mg/dl)">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="fbs"><i class="fas fa-syringe"></i> Fasting Blood Sugar > 120 mg/dl?</label>
+            <div class="input-with-icon">
+                <i class="fas fa-prescription-bottle"></i>
+                <select id="fbs" name="fbs" required>
+                    <option value="" disabled selected>Select option</option>
+                    <option value="True">True</option>
+                    <option value="False">False</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="restecg"><i class="fas fa-wave-square"></i> Resting ECG</label>
+            <div class="input-with-icon">
+                <i class="fas fa-heartbeat"></i>
+                <select id="restecg" name="restecg" required>
+                    <option value="" disabled selected>Select ECG result</option>
+                    <option value="Normal">Normal</option>
+                    <option value="ST-T Wave Abnormality">ST-T Wave Abnormality</option>
+                    <option value="LV hypertrophy">LV hypertrophy</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="thalach"><i class="fas fa-running"></i> Maximum Heart Rate Achieved</label>
+            <div class="input-with-icon">
+                <i class="fas fa-heart-rate"></i>
+                <input type="number" id="thalach" name="thalach" required placeholder="e.g., 150 (bpm)">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="exang"><i class="fas fa-dumbbell"></i> Exercise Induced Angina</label>
+            <div class="input-with-icon">
+                <i class="fas fa-fire"></i>
+                <select id="exang" name="exang" required>
+                    <option value="" disabled selected>Select option</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="oldpeak"><i class="fas fa-chart-line"></i> Oldpeak (ST depression)</label>
+            <div class="input-with-icon">
+                <i class="fas fa-chart-area"></i>
+                <input type="number" step="0.1" id="oldpeak" name="oldpeak" required placeholder="e.g., 1.5">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="slope"><i class="fas fa-chart-simple"></i> Slope of ST segment</label>
+            <div class="input-with-icon">
+                <i class="fas fa-chart-line"></i>
+                <select id="slope" name="slope" required>
+                    <option value="" disabled selected>Select slope type</option>
+                    <option value="Upsloping">Upsloping</option>
+                    <option value="Flat">Flat</option>
+                    <option value="Downsloping">Downsloping</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="ca"><i class="fas fa-route"></i> Number of Major Vessels</label>
+            <div class="input-with-icon">
+                <i class="fas fa-road"></i>
+                <input type="number" id="ca" name="ca" required placeholder="0 to 3">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="thal"><i class="fas fa-dna"></i> Thalassemia</label>
+            <div class="input-with-icon">
+                <i class="fas fa-microscope"></i>
+                <select id="thal" name="thal" required>
+                    <option value="" disabled selected>Select thalassemia type</option>
+                    <option value="Normal">Normal</option>
+                    <option value="Fixed defect">Fixed defect</option>
+                    <option value="Reversible defect">Reversible defect</option>
+                </select>
+            </div>
+        </div>
+
+        <button type="submit"><i class="fas fa-stethoscope"></i> Predict Heart Disease Risk</button>
+    </form>
+
+    <div id="result"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const form = document.getElementById("prediction-form");
+            const resultDiv = document.getElementById("result");
+
+            form.addEventListener("submit", async function(event) {
+                event.preventDefault();
+
+                const data = {
+                    age: parseFloat(document.getElementById("age").value),
+                    sex: document.getElementById("sex").value,
+                    cp: document.getElementById("cp").value,
+                    trestbps: parseFloat(document.getElementById("trestbps").value),
+                    chol: parseFloat(document.getElementById("chol").value),
+                    fbs: document.getElementById("fbs").value === "True",
+                    restecg: document.getElementById("restecg").value,
+                    thalach: parseFloat(document.getElementById("thalach").value),
+                    exang: document.getElementById("exang").value,
+                    oldpeak: parseFloat(document.getElementById("oldpeak").value),
+                    slope: document.getElementById("slope").value,
+                    ca: parseFloat(document.getElementById("ca").value),
+                    thal: document.getElementById("thal").value
+                };
+
+                try {
+                    const response = await fetch("/api/predict", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(data)
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok) {
+                        const colorMap = {
+                            "no disease": "green",
+                            "very mild": "blue",
+                            "mild": "orange",
+                            "severe": "red",
+                            "immediate danger": "darkred"
+                        };
+                        
+                        const iconMap = {
+                            "no disease": "fa-face-smile",
+                            "very mild": "fa-face-meh",
+                            "mild": "fa-face-frown",
+                            "severe": "fa-face-dizzy",
+                            "immediate danger": "fa-skull-crossbones"
+                        };
+
+                        let html = `<div class="result-icon">
+                            <i class="fas ${iconMap[result.predicted_class] || 'fa-heart-pulse'}"></i>
+                        </div>`;
+                        html += `<h3>Prediction: <span style="color:${colorMap[result.predicted_class] || 'black'}; font-weight:bold;">${result.predicted_class.toUpperCase()}</span></h3>`;
+                        html += `<p><i class="fas fa-chart-pie"></i> Confidence: ${(result.confidence * 100).toFixed(2)}%</p>`;
+                        html += `<h4><i class="fas fa-percentage"></i> Class Probabilities:</h4><ul>`;
+                        for (const cls in result.class_probabilities) {
+                            html += `<li><i class="fas fa-chart-bar"></i> ${cls}: ${(result.class_probabilities[cls] * 100).toFixed(2)}%</li>`;
+                        }
+                        html += `</ul>`;
+                        resultDiv.innerHTML = html;
+                    } else {
+                        resultDiv.innerHTML = `<div class="result-icon">
+                            <i class="fas fa-exclamation-triangle" style="color: orange;"></i>
+                        </div>
+                        <p style="color:red"><i class="fas fa-exclamation-circle"></i> Error: ${result.error}</p>`;
+                    }
+
+                } catch (err) {
+                    resultDiv.innerHTML = `<div class="result-icon">
+                        <i class="fas fa-exclamation-triangle" style="color: orange;"></i>
+                    </div>
+                    <p style="color:red"><i class="fas fa-exclamation-circle"></i> Error: ${err}</p>`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
